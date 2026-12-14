@@ -43,3 +43,8 @@
     }
   }
 }
+
+/* O fundo do header vem da faixa do TopNav (escura, translúcida ao rolar), não do contêiner do AppShell */
+.astryx-app-shell-header {
+  background: transparent;
+}
