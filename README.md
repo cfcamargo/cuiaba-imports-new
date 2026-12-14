@@ -23,7 +23,7 @@ npm run dev
 | --- | --- |
 | `GOOGLE_SHEETS_SPREADSHEET_ID` | ID da planilha de produtos (só no servidor) |
 | `GOOGLE_SHEETS_API_KEY` | Chave da API do Google Sheets (só no servidor) |
-| `NEXT_PUBLIC_SITE_URL` | Domínio público, ex.: `https://www.seudominio.com`. Usado em SEO, sitemap e preview de links |
+| `NEXT_PUBLIC_SITE_URL` | Opcional. Domínio público (padrão: `https://www.cuiabaimports.com`). Usado em SEO, sitemap e preview de links |
 | `NEXT_PUBLIC_GTM_ID` | Google Tag Manager (opcional) |
 
 > As variáveis antigas `NEXT_PUBLIC_GOOGLE_SHEETS_*` ainda funcionam como fallback, mas devem ser renomeadas.
@@ -53,7 +53,7 @@ npm run dev
 - `/shop`: loja com busca (`?title=`), categoria (`?categorie=`), marca (`?brand=`) e paginação (`?page=`)
 - `/shop/[id]`: produto (escolha de versão + orçamento no WhatsApp, vídeo, relacionados)
 - `/assistance`, `/about`
-- `/sitemap.xml` e `/robots.txt` (o sitemap precisa de `NEXT_PUBLIC_SITE_URL`)
+- `/sitemap.xml` e `/robots.txt`
 
 O evento `whatsapp_click` continua sendo enviado ao `dataLayer` (GTM), agora com o campo `source` indicando
 de qual botão veio o clique.

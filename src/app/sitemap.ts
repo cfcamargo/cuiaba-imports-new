@@ -6,9 +6,6 @@ import { site } from "@/lib/site";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // sem o domínio configurado não dá para gerar URLs absolutas
-  if (!site.url) return [];
-
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);
   const url = (path: string) => `${site.url}${path}`;
 

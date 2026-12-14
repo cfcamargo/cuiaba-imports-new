@@ -3,8 +3,8 @@ export const site = {
   tagline: "Su compra inteligente",
   description:
     "Descubra os melhores eletrônicos na nossa loja. Smartphones, TVs e mais. Produtos autênticos das melhores marcas. Entrega rápida. Atendimento ao cliente de qualidade. Visite-nos agora!",
-  /** Domínio público do site (ex: https://www.seudominio.com). Usado em SEO, sitemap e links compartilhados. */
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || undefined,
+  /** Domínio público do site. Usado em SEO, sitemap e links compartilhados (pode ser sobrescrito por NEXT_PUBLIC_SITE_URL). */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuiabaimports.com").replace(/\/$/, ""),
   whatsapp: "5567984513860",
   instagram: "https://www.instagram.com/cuiabaimportspy/",
   /** Preencha com a página real do Facebook para exibir no rodapé. */

@@ -12,7 +12,7 @@ import { getCategories } from "@/lib/products";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: site.url ? new URL(site.url) : undefined,
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | Eletrônicos, iPhone, perfumes e mais`,
     template: `%s | ${site.name}`,
