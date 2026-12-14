@@ -1,287 +1,171 @@
-// "use client";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Card } from "@astryxdesign/core/Card";
+import { AspectRatio } from "@astryxdesign/core/AspectRatio";
+import { Badge } from "@astryxdesign/core/Badge";
+import { StatusDot } from "@astryxdesign/core/StatusDot";
+import { Link } from "@astryxdesign/core/Link";
+import { Divider } from "@astryxdesign/core/Divider";
+import PageContainer from "@/components/shared/page-container";
+import PageBreadcrumbs from "@/components/shared/page-breadcrumbs";
+import SectionHeader from "@/components/shared/section-header";
+import ProductImage from "@/components/product/product-image";
+import PurchasePanel from "@/components/product/purchase-panel";
+import YouTubeEmbed from "@/components/product/youtube-embed";
+import ProductCarousel from "@/components/product/product-carousel";
+import { getProductById, getRelatedProducts, isYouTubeVideoAvailable } from "@/lib/products";
+import { categoryHref } from "@/lib/category-icons";
+import { shopHref } from "@/lib/shop-url";
+import { youtubeId } from "@/lib/utils";
 
-// import { Box, Typography } from "@mui/material";
-// import { useParams } from "next/navigation";
-// import ToggleVersions from "./components/toggle-version";
-// import { useEffect, useState } from "react";
-// import { MessageCircle } from "lucide-react";
-// import { ProductProps } from "@/types/Product";
-// import { productApi } from "@/lib/productApi";
-// import VideoPlayer from "@/components/shared/videoPlayer/video-player";
-// import ProductDetailsSkeleton from "./components/skeleton";
+export const revalidate = 300;
 
-// export default function ProductDetails() {
-//   const params = useParams();
-
-//   const [selectedVersion, setSelectedVersion] = useState("");
-//   const [invalidVariant, setInvalidVariant] = useState(false);
-//   const [product, setProduct] = useState<ProductProps | null>(null);
-//   const [loading, setLoading] = useState(true);
-
-//   const openReserveLink = () => {
-//     const message =
-//       product?.variants[0] !== ""
-//         ? `Olá! eu gostaria do Orçamento de um ${product?.title} na versão de ${selectedVersion}`
-//         : `Olá! eu gostaria do Orçamento de um ${product?.title}.`;
-//     const url = `https://api.whatsapp.com/send?phone=5567984513860&text=${message}`;
-
-//     window.open(url, "_blank");
-//   };
-
-//   const handleGetProposal = () => {
-//     if (product?.variants[0] !== "") {
-//       if (selectedVersion !== "") {
-//         setInvalidVariant(false);
-//         openReserveLink();
-//       } else {
-//         setInvalidVariant(true);
-//       }
-//     } else {
-//       openReserveLink();
-//     }
-//   };
-
-//   const getProduct = async () => {
-//     setLoading(true);
-//     const response = await productApi.getProductById(Number(params.id));
-//     setProduct(response.data);
-//     console.log(response);
-//     setLoading(false);
-//   };
-
-//   useEffect(() => {
-//     getProduct();
-//   }, []);
-
-//   return (
-//     <div className="w-full bg-white py-10">
-//       {loading && <ProductDetailsSkeleton />}
-//       {!loading && (
-//         <div className="w-full max-w-[1200px] px-2 mx-auto flex flex-col gap-4">
-//           <Box className="flex xs:flex-col md:flex-row gap-8 items-center">
-//             <div className="xs:w-full md:w-1/2 overflow-hidden">
-//               <img src={product?.cover} className="objetc-cover" alt="" />
-//             </div>
-//             <div className="flex flex-col xs:items-center md:items-start gap-8">
-//               <div className="w-full flex flex-col xs:items-center md:items-start">
-//                 <Typography variant="h6" className="text-zinc-950">
-//                   {product?.title}
-//                 </Typography>
-//                 <Typography variant="subtitle1" className="text-sky-600">
-//                   {product?.sub}
-//                 </Typography>
-//               </div>
-
-//               {product?.variants[0] !== "" && (
-//                 <div className="flex flex-col xs:items-center md:items-start gap-2">
-//                   <span className="text-zinc-950">Selecione a versão:</span>
-//                   <ToggleVersions
-//                     versions={product?.variants!}
-//                     handleChangeVersion={(version) =>
-//                       setSelectedVersion(version)
-//                     }
-//                   />
-//                   {invalidVariant && (
-//                     <span className="text-md text-red-600">
-//                       Selecione uma versão
-//                     </span>
-//                   )}
-//                 </div>
-//               )}
-
-//               <div className="w-full">
-//                 <button
-//                   onClick={handleGetProposal}
-//                   className="xs:w-full md:w-[250px] bg-green-400 hover:bg-green-500 px-4 py-2 text-white rounded-lg flex justify-center items-center gap-2"
-//                 >
-//                   <MessageCircle color="white" />
-//                   Solicitar orçamento
-//                 </button>
-//               </div>
-//             </div>
-//           </Box>
-
-//           <Box>
-//             <Typography variant="h6" className="text-zinc-950">
-//               Descrição
-//             </Typography>
-//             <p className="text-zinc-900">{product?.description}</p>
-//           </Box>
-
-//           {product?.videoURL && (
-//             <Box>
-//               <VideoPlayer url={product.videoURL} />
-//             </Box>
-//           )}
-//         </div>
-//       )}
-//     </div>
-//   );
-// }
-
-"use client";
-
-import { Box, Typography } from "@mui/material";
-import { useParams } from "next/navigation";
-import ToggleVersions from "./components/toggle-version";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { MessageCircle } from "lucide-react";
-import { ProductProps } from "@/types/Product";
-import { productApi } from "@/lib/productApi";
-import VideoPlayer from "@/components/shared/videoPlayer/video-player";
-import ProductDetailsSkeleton from "./components/skeleton";
-
-export default function ProductDetails() {
-  const params = useParams();
-
-  const [selectedVersion, setSelectedVersion] = useState("");
-  const [invalidVariant, setInvalidVariant] = useState(false);
-  const [product, setProduct] = useState<ProductProps | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  const hasVariants = useMemo(() => {
-    const list = product?.variants ?? [];
-    return Array.isArray(list) && list.some(v => (v ?? "").trim() !== "");
-  }, [product]);
-
-  const phone = "5567984513860";
-
-  const openReserveLink = useCallback(() => {
-    if (typeof window === "undefined" || !product) return;
-
-    const baseText =
-      hasVariants && selectedVersion
-        ? `Olá! eu gostaria do Orçamento de um ${product.title} na versão de ${selectedVersion}`
-        : `Olá! eu gostaria do Orçamento de um ${product.title}.`;
-
-    // Dica: se quiser rastrear campanha, inclua algo no próprio texto (UTM não é lido pelo WhatsApp)
-    const text = encodeURIComponent(baseText);
-
-    const url = `https://api.whatsapp.com/send?phone=${phone}&text=${text}`;
-
-    // ---- Métricas (GTM / GA4 / Pixel) ----
-    (window as any).dataLayer = (window as any).dataLayer || [];
-    (window as any).dataLayer.push({
-      event: "whatsapp_click",
-      phone,
-      product_id: product.id,
-      product_title: product.title,
-      variant: selectedVersion || null,
-      source: "product_details_button",
-    });
-
-    // GA4 (opcional)
-    if ((window as any).gtag) {
-      (window as any).gtag("event", "whatsapp_click", {
-        product_id: product.id,
-        item_name: product.title,
-        variant: selectedVersion || undefined,
-      });
-      // Google Ads Conversion (se tiver)
-      // (window as any).gtag('event', 'conversion', { send_to: 'AW-XXXX/label' });
-    }
-
-    // Meta Pixel (opcional)
-    if ((window as any).fbq) {
-      (window as any).fbq("trackCustom", "WhatsAppClick", {
-        product_id: product.id,
-        variant: selectedVersion || undefined,
-      });
-    }
-
-    // Abrir em nova aba (mantém a página viva pra tag disparar)
-    window.open(url, "_blank", "noopener,noreferrer");
-  }, [hasVariants, phone, product, selectedVersion]);
-
-  const handleGetProposal = useCallback(() => {
-    if (hasVariants) {
-      if (selectedVersion) {
-        setInvalidVariant(false);
-        openReserveLink();
-      } else {
-        setInvalidVariant(true);
-      }
-    } else {
-      openReserveLink();
-    }
-  }, [hasVariants, openReserveLink, selectedVersion]);
-
-  const getProduct = useCallback(async () => {
-    setLoading(true);
-    try {
-      const response = await productApi.getProductById(Number(params.id));
-      setProduct(response.data);
-    } finally {
-      setLoading(false);
-    }
-  }, [params.id]);
-
-  useEffect(() => {
-    getProduct();
-  }, [getProduct]);
-
-  return (
-    <div className="w-full bg-white py-10">
-      {loading && <ProductDetailsSkeleton />}
-      {!loading && product && (
-        <div className="w-full max-w-[1200px] px-2 mx-auto flex flex-col gap-4">
-          <Box className="flex xs:flex-col md:flex-row gap-8 items-center">
-            <div className="xs:w-full md:w-1/2 overflow-hidden">
-              <img src={product.cover} className="object-cover" alt={product.title} />
-            </div>
-            <div className="flex flex-col xs:items-center md:items-start gap-8">
-              <div className="w-full flex flex-col xs:items-center md:items-start">
-                <Typography variant="h6" className="text-zinc-950">
-                  {product.title}
-                </Typography>
-                {product.sub && (
-                  <Typography variant="subtitle1" className="text-sky-600">
-                    {product.sub}
-                  </Typography>
-                )}
-              </div>
-
-              {hasVariants && (
-                <div className="flex flex-col xs:items-center md:items-start gap-2">
-                  <span className="text-zinc-950">Selecione a versão:</span>
-                  <ToggleVersions
-                    versions={product.variants}
-                    handleChangeVersion={(version) => setSelectedVersion(version)}
-                  />
-                  {invalidVariant && (
-                    <span className="text-md text-red-600">Selecione uma versão</span>
-                  )}
-                </div>
-              )}
-
-              <div className="w-full">
-                <button
-                  onClick={handleGetProposal}
-                  // data-attrs úteis caso queira triggers por seletor no GTM
-                  data-gtm="whatsapp_button"
-                  id="whatsapp_button"
-                  className="xs:w-full md:w-[250px] bg-green-500 hover:bg-green-600 px-4 py-2 text-white rounded-lg flex justify-center items-center gap-2"
-                >
-                  <MessageCircle color="white" />
-                  Solicitar orçamento
-                </button>
-              </div>
-            </div>
-          </Box>
-
-          <Box>
-            <Typography variant="h6" className="text-zinc-950">Descrição</Typography>
-            <p className="text-zinc-900">{product.description}</p>
-          </Box>
-
-          {product.videoURL && (
-            <Box>
-              <VideoPlayer url={product.videoURL} />
-            </Box>
-          )}
-        </div>
-      )}
-    </div>
-  );
+// Nenhuma página é gerada no build: cada produto é renderizado no primeiro acesso e fica em cache (ISR)
+export function generateStaticParams() {
+  return [];
 }
 
+type Params = Promise<{ id: string }>;
+
+async function loadProduct(params: Params) {
+  const { id } = await params;
+  const numericId = Number(id);
+  if (!Number.isInteger(numericId) || numericId <= 0) return null;
+  return getProductById(numericId);
+}
+
+function summary(text: string, max = 160) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const product = await loadProduct(params);
+  if (!product) return { title: "Produto não encontrado" };
+
+  const description =
+    summary(product.description) || `${product.title} ${product.sub} — peça seu orçamento pelo WhatsApp.`.trim();
+
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical: `/shop/${product.id}` },
+    // preview bonito quando o link é compartilhado no WhatsApp / Instagram
+    openGraph: {
+      type: "website",
+      title: product.title,
+      description,
+      images: product.cover ? [{ url: product.cover, alt: product.title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.title,
+      description,
+      images: product.cover ? [product.cover] : undefined,
+    },
+  };
+}
+
+export default async function ProductDetails({ params }: { params: Params }) {
+  const product = await loadProduct(params);
+  if (!product) notFound();
+
+  const rawVideoId = youtubeId(product.videoURL);
+  const [related, hasVideo] = await Promise.all([
+    getRelatedProducts(product),
+    rawVideoId ? isYouTubeVideoAvailable(rawVideoId) : false,
+  ]);
+  const videoId = hasVideo ? rawVideoId : null;
+  const isAvailable = product.qtd > 0;
+
+  return (
+    <PageContainer gap={10} paddingBlock={6} className="pb-28 md:pb-8">
+      <VStack gap={6}>
+        <PageBreadcrumbs
+          items={[
+            { label: "Início", href: "/" },
+            { label: "Loja", href: "/shop" },
+            ...(product.category ? [{ label: product.category, href: categoryHref(product.category) }] : []),
+            { label: product.title },
+          ]}
+        />
+
+        <Grid columns={{ minWidth: 320, max: 2 }} gap={10} align="start">
+          <Card padding={0} className="overflow-hidden md:sticky md:top-24">
+            <AspectRatio ratio={1}>
+              <ProductImage src={product.cover} alt={product.title} priority className="p-8" />
+            </AspectRatio>
+          </Card>
+
+          <VStack gap={6}>
+            <VStack gap={3}>
+              <HStack gap={2} vAlign="center" wrap="wrap">
+                {product.brand && (
+                  <Link href={shopHref({ brand: product.brand })} color="secondary" weight="medium">
+                    {product.brand}
+                  </Link>
+                )}
+                {product.mostSellHome && <Badge variant="orange" label="Mais vendido" />}
+                {!product.mostSellHome && product.mostSearchShop && <Badge variant="blue" label="Em alta" />}
+              </HStack>
+              <Heading level={1} type="display-2" textWrap="balance" className="max-sm:text-2xl">
+                {product.title}
+              </Heading>
+              {product.sub && (
+                <Text type="large" color="secondary">
+                  {product.sub}
+                </Text>
+              )}
+              <HStack gap={2} vAlign="center">
+                <StatusDot
+                  variant={isAvailable ? "success" : "neutral"}
+                  label={isAvailable ? "Em estoque" : "Sob consulta"}
+                  isPulsing={isAvailable}
+                />
+                <Text weight="medium">{isAvailable ? "Em estoque — pronta entrega" : "Disponibilidade sob consulta"}</Text>
+              </HStack>
+            </VStack>
+
+            <Divider />
+
+            <PurchasePanel product={{ id: product.id, title: product.title, variants: product.variants }} />
+          </VStack>
+        </Grid>
+      </VStack>
+
+      {(product.description || videoId) && (
+        <Grid columns={{ minWidth: 320, max: videoId && product.description ? 2 : 1 }} gap={10} align="start">
+          {product.description && (
+            <VStack gap={3} as="section">
+              <Heading level={2}>Sobre o produto</Heading>
+              <Text as="p" textWrap="pretty" className="leading-relaxed whitespace-pre-line">
+                {product.description}
+              </Text>
+            </VStack>
+          )}
+          {videoId && (
+            <VStack gap={3} as="section">
+              <Heading level={2}>Vídeo</Heading>
+              <YouTubeEmbed id={videoId} title={product.title} />
+            </VStack>
+          )}
+        </Grid>
+      )}
+
+      {related.length > 0 && (
+        <VStack gap={5} as="section" className="reveal">
+          <SectionHeader
+            title="Você também pode gostar"
+            action={product.category ? { label: `Ver ${product.category.toLowerCase()}`, href: categoryHref(product.category) } : undefined}
+          />
+          <ProductCarousel label="Produtos relacionados" products={related} />
+        </VStack>
+      )}
+    </PageContainer>
+  );
+}

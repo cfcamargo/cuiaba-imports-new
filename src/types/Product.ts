@@ -12,3 +12,8 @@ export interface ProductProps {
   mostSearchShop: boolean;
   variants: string[];
 }
+
+export interface FacetItem {
+  name: string;
+  count: number;
+}

@@ -9,23 +9,17 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "6.5.0",
-    "@mui/material": "6.5.0",
-    "@mui/system": "6.5.0",
-    "@mui/utils": "6.4.9",
-    "axios": "^1.9.0",
+    "@astryxdesign/cli": "^0.7.24",
+    "@astryxdesign/core": "^0.7.24",
+    "@astryxdesign/theme-stone": "^0.7.24",
+    "@stylexjs/stylex": "^0.19.2",
     "clsx": "^2.1.1",
-    "hamburger-react": "^2.5.2",
     "lucide-react": "^0.514.0",
     "next": "15.3.3",
     "postcss": "^8.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-player": "^2.16.0",
-    "swiper": "^11.2.8",
-    "zustand": "^5.0.5"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",

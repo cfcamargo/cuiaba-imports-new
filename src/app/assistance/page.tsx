@@ -1,91 +1,147 @@
-import { Grid2 as Grid, Typography } from "@mui/material";
-import { MessageCircle } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Card } from "@astryxdesign/core/Card";
+import PageContainer from "@/components/shared/page-container";
+import PageBreadcrumbs from "@/components/shared/page-breadcrumbs";
+import SectionHeader from "@/components/shared/section-header";
+import FeatureGrid from "@/components/shared/feature-grid";
+import ContactCta from "@/components/shared/contact-cta";
+import DarkScope from "@/components/shared/dark-scope";
+import AssistanceHeroActions from "@/components/assistance/hero-actions";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Assistência técnica",
+  description:
+    "Assistência técnica especializada em celulares, tablets e notebooks — especialmente iPhone, iPad e MacBook. Soluções rápidas, transparência e peças originais.",
+};
 
 export default function Assistance() {
   return (
-    <div className="w-full bg-white">
-      <div className="w-full h-[400px] bg-[url('/assistance-banner.jpg')] bg-center">
-        <div className="w-full h-full bg-black/70">
-          <div className="w-full h-full max-w-[1200px] mx-auto flex items-center px-4">
-            <div className="max-w-[600px]">
-              <Typography color="white" variant="h4">
+    <PageContainer gap={10} paddingBlock={6}>
+      <VStack gap={6}>
+        <PageBreadcrumbs items={[{ label: "Início", href: "/" }, { label: "Assistência técnica" }]} />
+
+        <DarkScope>
+          <Card padding={0} className="relative overflow-hidden">
+            <Image
+              src="/assistance-banner.jpg"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover opacity-35"
+            />
+            <VStack gap={5} hAlign="start" maxWidth={640} className="relative p-6 py-12 md:p-14 md:py-20">
+              <Text type="label" color="accent">
                 Assistência técnica especializada
-              </Typography>
-              <p className="mt-8">
-                Possuimos uma assistência técnica especializada em celulares,
-                tablets e notebooks. Nossa equipe altamente qualificada oferece
-                soluções rápidas e confiáveis para os seus dispositivos.
-                Priorizamos a satisfação do cliente, garantindo excelência e
-                transparência em cada atendimento. Conte com a nossa expertise
-                para superar seus problemas técnicos. Entre em contato hoje
-                mesmo.
-              </p>
-              <a
-                href="http://bit.ly/3IMA32v"
-                className="mt-4 flex items-center bg-green-500 gap-2 py-2 justify-center w-[250px] rounded-lg"
-              >
-                <MessageCircle />
-                <span>Solicitar orçamento</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="w-full max-w-[1200px] mx-auto py-10 flex flex-col gap-8 px-4">
-        <Grid
-          container
-          justifyContent={"space-between"}
-          gap={2}
-          alignItems={"center"}
-        >
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Image src="/assistence.jpg" width={600} height={500} alt="" />
-          </Grid>
+              </Text>
+              <Heading level={1} type="display-1" textWrap="balance" className="max-sm:text-3xl">
+                Seu aparelho de volta à ação
+              </Heading>
+              <Text type="large" color="secondary" textWrap="pretty">
+                Possuímos uma assistência técnica especializada em celulares, tablets e notebooks. Nossa equipe altamente
+                qualificada oferece soluções rápidas e confiáveis para os seus dispositivos.
+              </Text>
+              <AssistanceHeroActions href={site.assistanceLink} />
+            </VStack>
+          </Card>
+        </DarkScope>
+      </VStack>
 
-          <Grid size={{ xs: 12, md: 4 }}>
-            <p className="xs:text-center md:text-end text-zinc-950">
-              Sabemos que seus celulares, tablets e notebooks são mais do que
-              aparelhos, são seus parceiros do dia a dia. Então, quando eles
-              começam a dar sinais de cansaço, quem vai ao resgate? Nós! Com uma
-              equipe altamente qualificada, nós transformamos esses pequenos
-              contratempos tecnológicos em meros obstáculos, facilmente
-              superados. Aqui, a satisfação do cliente, a excelência e a
-              transparência não são apenas palavras de ordem, são o nosso jeito
-              de ser! Então, o que está esperando? Vamos colocar esses
-              dispositivos de volta na pista. Entre em contato conosco hoje
-              mesmo e experimente nossos serviços!"
-            </p>
-          </Grid>
-        </Grid>
+      <VStack gap={5}>
+        <SectionHeader title="O que consertamos" description="Diagnóstico cuidadoso e peças originais." />
+        <FeatureGrid
+          features={[
+            {
+              icon: "smartphone",
+              title: "iPhone e celulares",
+              text: "Tela, bateria, câmera, conector de carga e muito mais.",
+            },
+            { icon: "tablet", title: "iPad e tablets", text: "Cuidado especial com cada modelo e suas peculiaridades." },
+            { icon: "laptop", title: "MacBook e notebooks", text: "Desempenho, bateria, teclado e manutenção geral." },
+            {
+              icon: "shield",
+              title: "Peças originais",
+              text: "Usamos apenas peças originais para cuidar do seu aparelho.",
+            },
+          ]}
+        />
+      </VStack>
 
-        <Grid
-          container
-          justifyContent={"space-between"}
-          gap={2}
-          alignItems={"center"}
-        >
-          <Grid size={{ xs: 12, md: 4 }}>
-            <p className="xs:text-center md:text-start text-zinc-950">
-              Você é um fã de produtos Apple? Ótimo, nós também somos! Nossa
-              assistência técnica é especializada em celulares, tablets e
-              notebooks da Maçã. Sabemos que cada iPhone, iPad e MacBook têm
-              suas peculiaridades e merecem um cuidado especial. Nossa equipe,
-              não só altamente qualificada, mas também entusiasta da Apple, está
-              pronta para trazer seu dispositivo de volta à vida com precisão e
-              uma pitada de diversão. Afinal, acreditamos que o serviço técnico
-              não precisa ser uma dor de cabeça. Deixe-nos transformar esse
-              percalço em uma experiência positiva. Pronto para trazer seu Apple
-              de volta à ação? Entre em contato conosco hoje mesmo e sinta a
-              diferença de um serviço feito por quem entende e ama o que faz!
-            </p>
-          </Grid>
+      <VStack gap={5}>
+        <SectionHeader title="Como funciona" description="Simples, rápido e transparente do começo ao fim." />
+        <FeatureGrid
+          features={[
+            { step: 1, icon: "message", title: "Fale com a gente", text: "Conte o que está acontecendo pelo WhatsApp." },
+            { step: 2, icon: "search", title: "Diagnóstico", text: "Nossa equipe avalia o aparelho com atenção." },
+            { step: 3, icon: "badge-check", title: "Orçamento claro", text: "Você aprova antes de qualquer serviço." },
+            { step: 4, icon: "wrench", title: "Reparo", text: "Seu dispositivo volta para você pronto para a pista." },
+          ]}
+        />
+      </VStack>
 
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Image src="/assistence.jpg" width={600} height={500} alt="" />
-          </Grid>
-        </Grid>
-      </div>
-    </div>
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={10} align="center">
+        <Image
+          src="/assistence.jpg"
+          alt="Técnico realizando reparo em celular"
+          width={1200}
+          height={800}
+          sizes="(max-width: 768px) 100vw, 600px"
+          className="aspect-[3/2] w-full rounded-xl object-cover"
+        />
+        <VStack gap={4} className="reveal">
+          <Heading level={2} type="display-3" textWrap="balance">
+            Quem vai ao resgate? Nós!
+          </Heading>
+          <Text as="p" textWrap="pretty">
+            Sabemos que seus celulares, tablets e notebooks são mais do que aparelhos: são seus parceiros do dia a dia.
+            Quando eles começam a dar sinais de cansaço, nossa equipe transforma esses contratempos tecnológicos em
+            meros obstáculos, facilmente superados.
+          </Text>
+          <Text as="p" textWrap="pretty">
+            Aqui, a satisfação do cliente, a excelência e a transparência não são apenas palavras de ordem — são o nosso
+            jeito de ser.
+          </Text>
+        </VStack>
+      </Grid>
+
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={10} align="center">
+        <VStack gap={4} className="reveal max-md:order-2">
+          <Heading level={2} type="display-3" textWrap="balance">
+            Especialistas na Maçã
+          </Heading>
+          <Text as="p" textWrap="pretty">
+            Você é fã de produtos Apple? Ótimo, nós também! Sabemos que cada iPhone, iPad e MacBook tem suas
+            peculiaridades e merece um cuidado especial. Nossa equipe, além de altamente qualificada, é entusiasta da
+            Apple e está pronta para trazer seu dispositivo de volta à vida com precisão.
+          </Text>
+          <Text as="p" textWrap="pretty">
+            Afinal, acreditamos que o serviço técnico não precisa ser uma dor de cabeça. Sinta a diferença de um serviço
+            feito por quem entende e ama o que faz.
+          </Text>
+        </VStack>
+        <Image
+          src="/assistence2.png"
+          alt="Assistência técnica Apple"
+          width={1200}
+          height={675}
+          sizes="(max-width: 768px) 100vw, 600px"
+          className="aspect-[16/9] w-full rounded-xl object-cover"
+        />
+      </Grid>
+
+      <ContactCta
+        title="Pronto para trazer seu aparelho de volta à ação?"
+        text="Fale com a nossa equipe técnica e receba um orçamento."
+        whatsappHref={site.assistanceLink}
+        whatsappLabel="Solicitar orçamento"
+        source="assistance_page"
+      />
+    </PageContainer>
   );
 }

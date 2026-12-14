@@ -1,39 +1,65 @@
-"use client";
+import { VStack } from "@astryxdesign/core/VStack";
+import HeroCarousel from "@/components/home/hero-carousel";
+import Benefits from "@/components/home/benefits";
+import CategoryGrid from "@/components/home/category-grid";
+import AssistancePromo from "@/components/home/assistance-promo";
+import ProductCarousel from "@/components/product/product-carousel";
+import ProductGrid from "@/components/product/product-grid";
+import PageContainer from "@/components/shared/page-container";
+import SectionHeader from "@/components/shared/section-header";
+import { getCategories, getHighlights } from "@/lib/products";
+import { normalize } from "@/lib/utils";
 
-import BannerSlider from "@/components/shared/bannerSlider/banner-slider";
-import CategoriesCard from "../components/shared/product/categories-card";
-import ProductsGrid from "@/components/shared/product/products-grid";
-import { Suspense } from "react";
-import MostProduct from "@/components/shared/product/most-products";
-import BannerSliderMobile from "@/components/shared/bannerSlider/banner-slider-mobile";
+export const revalidate = 300;
 
-export default function Home() {
+export default async function Home() {
+  const [categories, highlights] = await Promise.all([getCategories(), getHighlights()]);
+  const topCategories = [...categories]
+    .filter((c) => normalize(c.name) !== "outro")
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 12);
+
   return (
-    <>
-      <div className="z-0">
-        <div className="xs:hidden md:flex">
-          <BannerSlider />
-        </div>
-        <div className="xs:flex md:hidden">
-          <BannerSliderMobile />
-        </div>
-      </div>
-      <CategoriesCard />
-      <div className="bg-white">
-        <Suspense fallback={null}>
-          <div className="w-full max-w-[1200px] mx-auto px-2">
-            <ProductsGrid perPage={8} showFilters={false} />
-          </div>
-        </Suspense>
-      </div>
-      <div>
-        <div className="w-full max-w-[1200px] mx-auto">
-          <MostProduct type="search" title="Produtos mais buscados" />
-        </div>
-        <div className="w-full max-w-[1200px] mx-auto">
-          <MostProduct type="sell" title="Produtos mais vendidos" />
-        </div>
-      </div>
-    </>
+    <PageContainer gap={10} paddingBlock={6}>
+      <HeroCarousel />
+
+      <Benefits />
+
+      <VStack gap={5} as="section" className="reveal">
+        <SectionHeader
+          title="Compre por categoria"
+          description="Encontre rápido o que você procura."
+          action={{ label: "Ver todas", href: "/shop" }}
+        />
+        <CategoryGrid categories={topCategories} />
+      </VStack>
+
+      {highlights.mostSell.length > 0 && (
+        <VStack gap={5} as="section" className="reveal">
+          <SectionHeader title="Mais vendidos" description="Os queridinhos dos nossos clientes." />
+          <ProductCarousel label="Mais vendidos" products={highlights.mostSell} />
+        </VStack>
+      )}
+
+      <VStack gap={5} as="section" className="reveal">
+        <SectionHeader
+          title="Chegaram na loja"
+          description="Os últimos produtos adicionados ao catálogo."
+          action={{ label: "Ver loja completa", href: "/shop" }}
+        />
+        <ProductGrid products={highlights.newest} />
+      </VStack>
+
+      {highlights.mostSearch.length > 0 && (
+        <VStack gap={5} as="section" className="reveal">
+          <SectionHeader title="Mais buscados" description="O que todo mundo está procurando agora." />
+          <ProductCarousel label="Mais buscados" products={highlights.mostSearch} />
+        </VStack>
+      )}
+
+      <VStack as="section" className="reveal">
+        <AssistancePromo />
+      </VStack>
+    </PageContainer>
   );
 }
